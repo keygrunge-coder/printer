@@ -41,34 +41,28 @@ object PrinterEngine {
         val (widthBytes, height, raster) = toMonochromeBytes(bitmap)
         val out = ByteArrayOutputStream()
         repeat(copies.coerceAtLeast(1)) {
-            out.write(byteArrayOf(0x1B, 0x40)) // ESC @ Init
-            out.write(byteArrayOf(0x1D, 0x76, 0x30, 0x00)) // GS v 0
+            out.write(byteArrayOf(0x1B, 0x40))
+            out.write(byteArrayOf(0x1D, 0x76, 0x30, 0x00))
             out.write(widthBytes and 0xFF)
             out.write((widthBytes shr 8) and 0xFF)
             out.write(height and 0xFF)
             out.write((height shr 8) and 0xFF)
             out.write(raster)
             out.write(byteArrayOf(0x0A, 0x0A, 0x0A))
-            out.write(byteArrayOf(0x1D, 0x56, 0x41, 0x10)) // Cut
+            out.write(byteArrayOf(0x1D, 0x56, 0x41, 0x10))
         }
         return out.toByteArray()
     }
 
     private fun buildTsplBitmap(bitmap: Bitmap, paper: PaperPreset, copies: Int): ByteArray {
         val (widthBytes, height, raw) = toMonochromeBytes(bitmap)
-        // TSPL BITMAP uses 0=black, 1=white -> invert bits
         val inverted = ByteArray(raw.size) { i -> (raw[i].toInt() xor 0xFF).toByte() }
         val hMm = if (paper.heightMm > 0) paper.heightMm else (height / 8).coerceAtLeast(40)
         val out = ByteArrayOutputStream()
-        val header = "SIZE ${paper.widthMm} mm,$hMm mm
-GAP 3 mm,0 mm
-CLS
-BITMAP 0,0,$widthBytes,$height,0,"
+        val header = "SIZE ${paper.widthMm} mm,$hMm mm\r\nGAP 3 mm,0 mm\r\nCLS\r\nBITMAP 0,0,$widthBytes,$height,0,"
         out.write(header.toByteArray(Charsets.US_ASCII))
         out.write(inverted)
-        out.write("
-PRINT ${copies.coerceAtLeast(1)},1
-".toByteArray(Charsets.US_ASCII))
+        out.write("\r\nPRINT ${copies.coerceAtLeast(1)},1\r\n".toByteArray(Charsets.US_ASCII))
         return out.toByteArray()
     }
 
@@ -83,10 +77,7 @@ PRINT ${copies.coerceAtLeast(1)},1
     private fun buildCpclBitmap(bitmap: Bitmap, copies: Int): ByteArray {
         val (widthBytes, height, raw) = toMonochromeBytes(bitmap)
         val hex = raw.joinToString("") { "%02X".format(it) }
-        val cpcl = "! 0 200 200 $height ${copies.coerceAtLeast(1)}
-EG $widthBytes $height 0 0 $hex
-PRINT
-"
+        val cpcl = "! 0 200 200 $height ${copies.coerceAtLeast(1)}\r\nEG $widthBytes $height 0 0 $hex\r\nPRINT\r\n"
         return cpcl.toByteArray(Charsets.US_ASCII)
     }
 }

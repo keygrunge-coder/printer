@@ -106,12 +106,10 @@ class StorageManager(context: Context) {
 
     fun exportHistoryCsv(): String {
         val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
-        val sb = StringBuilder("Tanggal,File,Halaman,Printer,Status
-")
+        val sb = StringBuilder("Tanggal,File,Halaman,Printer,Status\n")
         getHistory().forEach {
             val status = if (it.success) "Berhasil" else "Gagal"
-            sb.append("${sdf.format(Date(it.timestamp))},"${it.fileName}",${it.pageCount},"${it.printerName}",$status
-")
+            sb.append("${sdf.format(Date(it.timestamp))},\"${it.fileName}\",${it.pageCount},\"${it.printerName}\",$status\n")
         }
         return sb.toString()
     }
@@ -121,8 +119,7 @@ class StorageManager(context: Context) {
         val line = "[${sdf.format(Date())}] $msg"
         val prev = prefs.getString("logs", "") ?: ""
         val lines = (listOf(line) + prev.lines().filter { it.isNotBlank() }).take(25)
-        prefs.edit().putString("logs", lines.joinToString("
-")).apply()
+        prefs.edit().putString("logs", lines.joinToString("\n")).apply()
     }
 
     fun getLogs(): String = prefs.getString("logs", "Belum ada log.") ?: ""

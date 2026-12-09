@@ -339,7 +339,7 @@ class MainActivity : AppCompatActivity() {
                 val sdf = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
                 AlertDialog.Builder(this)
                     .setTitle("Peringatan Duplicate Guard")
-                    .setMessage("Dokumen "$currentFileName" sudah pernah dicetak pada ${sdf.format(Date(dup.timestamp))}. Tetap cetak ulang?")
+                    .setMessage("Dokumen '$currentFileName' sudah pernah dicetak pada ${sdf.format(Date(dup.timestamp))}. Tetap cetak ulang?")
                     .setPositiveButton("Cetak Ulang") { _, _ -> executePrintJob(printer) }
                     .setNegativeButton("Batal", null)
                     .show()
@@ -522,8 +522,7 @@ class MainActivity : AppCompatActivity() {
         val printers = storage.getPrinters()
         printers.forEachIndexed { idx, p ->
             val tv = TextView(this).apply {
-                text = "${if (p.isPrimary) "[UTAMA] " else ""}${p.name}
-${p.connectionType.name} • ${p.address}"
+                text = "${if (p.isPrimary) "[UTAMA] " else ""}${p.name}\n${p.connectionType.name} - ${p.address}"
                 setPadding(24, 20, 24, 20)
                 setOnClickListener {
                     val updated = printers.mapIndexed { i, item -> item.copy(isPrimary = i == idx) }
@@ -564,7 +563,7 @@ ${p.connectionType.name} • ${p.address}"
             items.take(30).forEach { h ->
                 llHistoryList.addView(TextView(this).apply {
                     val st = if (h.success) "OK" else "GAGAL"
-                    text = "[$st] ${sdf.format(Date(h.timestamp))} • ${h.fileName} (${h.pageCount} hal)"
+                    text = "[$st] ${sdf.format(Date(h.timestamp))} - ${h.fileName} (${h.pageCount} hal)"
                     setPadding(0, 8, 0, 8)
                 })
             }

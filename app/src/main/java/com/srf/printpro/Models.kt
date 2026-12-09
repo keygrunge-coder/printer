@@ -31,7 +31,7 @@ enum class SellerProfile(val label: String, val defaultPaper: PaperPreset, val d
 data class PrinterDevice(
     val id: String,
     val name: String,
-    val address: String, // MAC address, IP:Port, or USB device name
+    val address: String,
     val connectionType: ConnectionType,
     val language: PrinterLanguage = PrinterLanguage.ESC_POS,
     val isPrimary: Boolean = false
