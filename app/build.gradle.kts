@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace = "com.example.thermalprinter"
+    namespace = "com.srf.printpro"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.thermalprinter"
-        minSdk = 21
+        applicationId = "com.srf.printpro"
+        minSdk = 24
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0-pro"
     }
 
     buildTypes {

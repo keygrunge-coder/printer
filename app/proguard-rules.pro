@@ -1,1 +1,1 @@
-# Add project specific ProGuard rules here.
+# ProGuard rules for SRF PRINT PRO
